@@ -14,3 +14,9 @@ A job goes `queued`, then `sent` when the SBC takes it (within 15 s), then
 the printer before printing it again. For a PNG, get the height from
 `GET /api/status` (`height_dots`) and send
 `{"kind":"image","tape_mm":24,"image":"<base64 PNG>"}`.
+
+`GET /api/status` says whether the SBC is `online`, the loaded `tape_mm` and
+`height_dots`, and when the printer can't print, `problem` (such as
+`editor_lite`) with `fix`, how to fix it.
+
+With the web UI on, `https://ptouch.example.com/` does the same in a browser.

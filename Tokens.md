@@ -6,6 +6,7 @@ the static tokens, so a token is shown once, when you make it.
 | The SBC | SBC token | `PTOUCH_BOARD_TOKEN_SHA256` | `/etc/ptouch-print-board/token` on the SBC, owner `ptouch`, mode `0600` |
 | Scripts and other systems | named client token | `PTOUCH_CLIENT_TOKENS` (`name:hash,...`) | the client, as `Authorization: Bearer <token>` |
 | People via claude.ai | Dex sign-in | `MCP_RESOURCE_URL`, `MCP_ALLOWED_EMAILS` | nowhere: claude.ai signs in through Dex |
+| People in a browser | Dex sign-in (web UI) | `WEB_UI`, `PTOUCH_WEB_OIDC_SECRET`, `MCP_ALLOWED_EMAILS` | nowhere: the browser keeps a session cookie |
 
 Make a token with the server binary, locally (`make build`, then
 `bin/ptouch-command-server token`) or on the server
@@ -34,3 +35,5 @@ the server (`docker compose up -d`).
   set when it created it. Check with `sudo ls -l /etc/ptouch-print-board/token`.
 
 Client tokens work on `/api` and `/mcp`. The SBC token works only on `/board`.
+A web UI session works only on `/api`; to end one for someone, take them off
+`MCP_ALLOWED_EMAILS` and restart.

@@ -14,3 +14,11 @@ bookstack-mcp's. Set `MCP_OIDC_ISSUER` to Dex's URL,
 who may print. `MCP_OIDC_AUDIENCE` (default `ptouch-mcp`) rarely needs
 changing. Then add `https://ptouch.<MCP_DOMAIN>/mcp` as a connector in
 claude.ai. Without Dex, MCP clients can use a client token.
+
+**Web UI:** off unless `WEB_UI=true` in `.env`. It serves a page at
+`https://ptouch.<MCP_DOMAIN>/` to see the printer and print labels, and needs
+the Dex settings above, since people sign in through Dex. Register a second,
+confidential Dex client `ptouch-web` with the redirect URI
+`https://ptouch.<MCP_DOMAIN>/auth/callback`, and put its secret in
+`PTOUCH_WEB_OIDC_SECRET`. Only emails in `MCP_ALLOWED_EMAILS` can sign in.
+Restarting the server signs everyone out.
