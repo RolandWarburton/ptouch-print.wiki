@@ -18,7 +18,8 @@
    write the SBC token into `/etc/ptouch-print-board/token` as shown under
    [Tokens](Tokens). Then `sudo systemctl restart ptouch-print-board`.
 
-`setup-pi.sh` is also how you upgrade: copy over the new binary and run it again.
+`setup-pi.sh` is also how you upgrade: copy over the new binary and
+`deploy/board/*` as in step 3, then run it again.
 It creates the `ptouch` user, installs the binary, the config (if missing), an
 empty token file (owner `ptouch`, mode `0600`, if missing), the udev rule and the
 systemd unit. It starts the service only once the URL and token are set.
