@@ -20,3 +20,6 @@ the printer before printing it again. For a PNG, get the height from
 `editor_lite`) with `fix`, how to fix it.
 
 With the web UI on, `https://ptouch.example.com/` does the same in a browser.
+It can also print text labels: one line, or two on 24 mm tape, in Go Bold. The
+browser draws the label and sends it as an `image` job, so the API has no text
+kind.
