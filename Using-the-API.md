@@ -27,7 +27,9 @@ For a PNG, get the height from
 
 `GET /api/status` says whether the SBC is `online`, the loaded `tape_mm` and
 `height_dots`, and when the printer can't print, `problem` (such as
-`editor_lite`) with `fix`, how to fix it.
+`editor_lite`) with `fix`, how to fix it. `wifi` is the Wi-Fi network the SBC
+was on when it last checked in; it stays while the SBC is offline, as a clue to
+where it went.
 
 With the web UI on, `https://ptouch.example.com/` does the same in a browser,
 including text labels. It shows no label previews: the SBC draws the label, and

@@ -36,5 +36,6 @@ On the Pi:
   ```
 
   Then `GET /api/status` on the server should say `"online": true` with the
-  loaded tape. If the printer can't print, it shows `"problem"` instead, such as
-  `editor_lite` or `printer_error` (cover open, no tape).
+  loaded tape, and `"wifi"` with the name of the network the SBC joined. If the
+  printer can't print, it shows `"problem"` instead, such as `editor_lite` or
+  `printer_error` (cover open, no tape).
