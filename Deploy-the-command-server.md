@@ -2,9 +2,14 @@ On the host that runs the other MCP servers (Docker, the external `services`
 network, Traefik with a `letsencrypt` resolver):
 
 1. Copy this repo to `~/services/ptouch/`.
-2. `cp .env.example .env` and fill it in: the SBC token hash, any client
-   tokens, and for claude.ai the Dex settings below.
+2. `cp .env.example .env` and fill it in: the printers, any client tokens, and for
+   claude.ai the Dex settings below.
 3. `docker compose up -d --build`. It serves `https://ptouch.<MCP_DOMAIN>`.
+
+**Upgrading from before there were several printers:** rename these in `.env`, as the old
+names are no longer read: `PTOUCH_CLIENT_TOKENS`, `PTOUCH_DB`, `PTOUCH_HOST` and
+`PTOUCH_WEB_OIDC_SECRET` become `PRINT_...`. `PTOUCH_BOARD_TOKEN_SHA256` keeps its name.
+The database is upgraded when the server starts.
 
 Jobs live in SQLite on the `jobs` volume, kept for 365 days.
 
@@ -20,5 +25,5 @@ claude.ai. Without Dex, MCP clients can use a client token.
 the Dex settings above, since people sign in through Dex. Register a second,
 confidential Dex client `ptouch-web` with the redirect URI
 `https://ptouch.<MCP_DOMAIN>/auth/callback`, and put its secret in
-`PTOUCH_WEB_OIDC_SECRET`. Only emails in `MCP_ALLOWED_EMAILS` can sign in.
+`PRINT_WEB_OIDC_SECRET`. Only emails in `MCP_ALLOWED_EMAILS` can sign in.
 Restarting the server signs everyone out.

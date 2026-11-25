@@ -10,27 +10,30 @@ curl -H "Authorization: Bearer $TOKEN" -d '{"kind":"barcode","text":"TG17573"}' 
 curl -H "Authorization: Bearer $TOKEN" https://ptouch.example.com/api/jobs/1
 ```
 
-A job goes `queued`, then `sent` when the SBC takes it (within 15 s), then
+A job goes `queued`, then `sent` when the board takes it (within 15 s), then
 `done` or `failed`. A job that stays `sent` was taken but never reported: check
 the printer before printing it again.
 
-For a text label, send `{"kind":"text","lines":["Shelf A","Bin 3"]}`: one line,
-or two on 24 mm tape, drawn in Go Bold by the SBC for the loaded tape. Add
-`"size"` (`large`, the default, `medium` or `small`) and `"align"` (`left`, the
-default, `center` or `right`, for two lines). Empty lines and two lines on 12 mm
-tape are refused at once; a label over 15 cm, or with a character Go Bold can't
-draw, fails when the SBC draws it.
+With more than one printer, every job needs `"printer"`, its name. The server draws the
+label for what is loaded, and refuses at once what can't be drawn: an empty line, text
+that doesn't fit, a character the font doesn't have. If what's loaded changes before the
+board asks, a job that no longer fits fails without printing.
 
-For a PNG, get the height from
-`GET /api/status` (`height_dots`) and send
-`{"kind":"image","tape_mm":24,"image":"<base64 PNG>"}`.
+For a text label, send `{"kind":"text","lines":["Shelf A","Bin 3"]}`. Add `"size"`
+(`large`, the default, `medium` or `small`) and `"align"` (`left`, the default, `center`
+or `right`). On tape: one line, or two on 24 mm, at most 15 cm long. On a LabelWriter: up
+to eight lines that fit, in ASCII, and `"orientation"` (`portrait`, the default, or
+`landscape`), which barcodes take too.
 
-`GET /api/status` says whether the SBC is `online`, the loaded `tape_mm` and
-`height_dots`, and when the printer can't print, `problem` (such as
-`editor_lite`) with `fix`, how to fix it. `wifi` is the Wi-Fi network the SBC
-was on when it last checked in; it stays while the SBC is offline, as a clue to
-where it went.
+For a PNG, get its size from `GET /api/status`: `height_dots` on tape, with any length up
+to 3600, and also `width_dots` on a LabelWriter. Send
+`{"kind":"image","tape_mm":24,"image":"<base64 PNG>"}`; `tape_mm` is for tape only.
+
+`GET /api/status` is `{"printers":[...]}`. Each says whether its board is `online`, the
+loaded `media` (and `tape_mm` for tape), and when it can't print, `problem` (such as
+`editor_lite`) with `fix`, how to fix it. `wifi` is the Wi-Fi network the board was on
+when it last checked in; it stays while the board is offline, as a clue to where it went.
 
 With the web UI on, `https://ptouch.example.com/` does the same in a browser,
-including text labels. It shows no label previews: the SBC draws the label, and
-any problem shows when you press Print.
+including text labels. It shows no label previews; any problem shows when
+you press Print.
